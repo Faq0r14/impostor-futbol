@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impostor Fútbol FC Rodri</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: url('https://i.imgur.com/wHqWq6V.jpg') no-repeat center center fixed;
+        background-size: cover;
+        text-align: center;
+        color: white;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px black;
+    }
+    .card {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 20px;
+        margin: 20px auto;
+        border-radius: 15px;
+        width: 80%;
+        max-width: 400px;
+        box-shadow: 0 0 15px yellow;
+    }
+    button {
+        background-color: green;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-size: 1.2em;
+    }
+    button:hover {
+        background-color: darkgreen;
+    }
+</style>
+</head>
+<body>
+
+<h1>⚽ Impostor Fútbol</h1>
+
+<div id="setup" class="card">
+    <label for="players">Cantidad de jugadores:</label>
+    <input type="number" id="players" min="3" max="10" value="4">
+    <br><br>
+    <button onclick="startGame()">Comenzar</button>
+</div>
+
+<div id="game" class="card" style="display:none;">
+    <p id="instruction"></p>
+    <button id="showWordBtn" onclick="showWord()">Ver mi palabra</button>
+    <p id="word" style="font-size:1.5em; font-weight:bold;"></p>
+    <button onclick="nextPlayer()">Siguiente jugador</button>
+</div>
+
+<div id="end" class="card" style="display:none;">
+    <h2>¡A votar quién es el impostor!</h2>
+    <button onclick="location.reload()">Nueva partida</button>
+</div>
+
+<script>
+const playersList = [
+    // Históricos
+    "Pelé", "Diego Maradona", "Johan Cruyff", "Franz Beckenbauer", "Alfredo Di Stéfano", "Carles Puyol", 
+    "Diego Forlan", "Zinedine Zidane", "Ronaldo Nazário", "Ronaldinho", "Paolo Maldini", "Roberto Carlos",
+    "Iker Casillas", "Gianluigi Buffon", "Xavi Hernández", "Andrés Iniesta", "Thierry Henry",
+    // Actuales internacionales
+    "Lionel Messi", "Cristiano Ronaldo", "Kylian Mbappé", "Erling Haaland", "Kevin De Bruyne", "Neymar Jr", 
+    "Robert Lewandowski", "Mohamed Salah", "Luka Modric", "Harry Kane", "Vinícius Jr", "Karim Benzema",
+    "Antoine Griezmann", "Paulo Dybala", "Sergio Ramos","Lamine Yamal","Cole Palmer","Jude Bellingham",
+    "Pedri","Jamal Musiala","Rodrygo","Ansu Fati","Luis Suárez","Edinson Cavani",
+    "Sergio Agüero","Ángel Di María","Gonzalo Higuaín","Álvaro Morata",
+    "David Villa","Fernando Torres","Xabi Alonso","Cesc Fàbregas","David Silva","Bastian Schweinsteiger",
+    "Mesut Özil","Toni Kroos","Gareth Bale","Raheem Sterling","Sadio Mané","Mohamed Salah","Heung-min Son",
+    "Bruno Fernandes","Eriksen","Dani Alves","Thiago Silva","Federico Valverde","Jorginho","Marco Verratti",
+    "Kalidou Koulibaly","Achraf Hakimi","Frenkie de Jong","Matthijs de Ligt","Jules Koundé","Alphonso Davies",
+];
+
+let playersCount;
+let chosenWord;
+let impostorIndex;
+let currentPlayer = 1;
+
+function startGame() {
+    playersCount = parseInt(document.getElementById("players").value);
+    chosenWord = playersList[Math.floor(Math.random() * playersList.length)];
+    impostorIndex = Math.floor(Math.random() * playersCount);
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    document.getElementById("instruction").innerText = `Jugador ${currentPlayer}, presiona para ver tu palabra`;
+}
+
+function showWord() {
+    if (currentPlayer - 1 === impostorIndex) {
+        document.getElementById("word").innerText = "❌ Sos el impostor";
+    } else {
+        document.getElementById("word").innerText = chosenWord;
+    }
+    document.getElementById("showWordBtn").disabled = true;
+}
+
+function nextPlayer() {
+    currentPlayer++;
+    document.getElementById("word").innerText = "";
+    document.getElementById("showWordBtn").disabled = false;
+    if (currentPlayer > playersCount) {
+        document.getElementById("game").style.display = "none";
+        document.getElementById("end").style.display = "block";
+    } else {
+        document.getElementById("instruction").innerText = `Jugador ${currentPlayer}, presiona para ver tu palabra`;
+    }
+}
+</script>
+
+</body>
+</html>
